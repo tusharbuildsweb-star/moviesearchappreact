@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0 font-sans antialiased;
+    font-family: 'Unna', serif;
+    @apply bg-gradient-to-br from-black via-zinc-900 to-red-950;
+    @apply text-gray-100 min-h-screen;
+    background-attachment: fixed;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-primary-700 to-primary-600;
+    @apply text-white font-semibold rounded-lg shadow-lg shadow-primary-900/20;
+    @apply hover:from-primary-600 hover:to-primary-500;
+    @apply transition-all duration-300 transform hover:scale-105;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:ring-offset-black;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-zinc-800 text-gray-200 font-semibold rounded-lg border border-zinc-700;
+    @apply hover:bg-zinc-700 hover:text-white hover:border-zinc-600 transition-all duration-300;
+    @apply focus:outline-none focus:ring-2 focus:ring-zinc-500 focus:ring-offset-2 focus:ring-offset-black;
+  }
+
+  .card {
+    @apply bg-zinc-900/80 backdrop-blur-sm rounded-xl shadow-xl shadow-black/50;
+    @apply border border-zinc-800 transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:shadow-2xl hover:shadow-primary-900/30 hover:border-primary-800/50;
+    @apply hover:-translate-y-2 cursor-pointer;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-black/50 border border-zinc-800;
+    @apply rounded-lg text-white placeholder-zinc-500;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent;
+    @apply transition-all duration-300;
+  }
+
+  .select-field {
+    @apply px-4 py-3 bg-black/50 border border-zinc-800;
+    @apply rounded-lg text-white cursor-pointer;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-600 focus:border-transparent;
+    @apply transition-all duration-300;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply text-white;
+  }
+
+  .font-amarante {
+    font-family: 'Amarante', cursive;
+  }
+
+  .glass-effect {
+    @apply bg-black/40 backdrop-blur-md border border-white/10;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+.arcade-header {
+  font-family: 'Press Start 2P', cursive;
+  text-shadow:
+    0 0 10px rgba(220, 38, 38, 0.8),
+    0 0 20px rgba(220, 38, 38, 0.6),
+    0 0 30px rgba(220, 38, 38, 0.4),
+    0 0 40px rgba(220, 38, 38, 0.2);
+  animation: neon-flicker-red 3s infinite alternate;
+  letter-spacing: 0.1em;
+}
+
+@keyframes neon-flicker-red {
+
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  99%,
+  100% {
+    text-shadow:
+      0 0 10px rgba(220, 38, 38, 0.8),
+      0 0 20px rgba(220, 38, 38, 0.6),
+      0 0 30px rgba(220, 38, 38, 0.4),
+      0 0 40px rgba(220, 38, 38, 0.2);
+  }
+
+  20%,
+  24%,
+  55% {
+    text-shadow:
+      0 0 5px rgba(220, 38, 38, 0.4),
+      0 0 10px rgba(220, 38, 38, 0.3);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-black;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-zinc-800 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-red-900;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.skeleton {
+  animation: shimmer 2s infinite;
+  background: linear-gradient(to right, #18181b 4%, #27272a 25%, #18181b 36%);
+  background-size: 1000px 100%;
+}
